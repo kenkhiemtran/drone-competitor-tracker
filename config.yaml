@@ -1,0 +1,116 @@
+# ============================================================
+# Lorica competitor tracker: settings
+# Anyone can edit this file (no coding needed). Save, commit,
+# and the next daily run uses the new settings.
+# ============================================================
+
+# How far back to look for news on each run (hours).
+lookback_hours: 48
+
+# Items scoring below this are dropped as noise. Raise it to see
+# fewer, more relevant items; lower it to see more.
+min_score: 3
+
+# How many items to show per section in the daily report.
+max_items_per_section: 15
+
+# Report sections. "weight" is the base score for items found by
+# that section's searches.
+categories:
+  competitor:
+    label: Competitor news
+    weight: 3
+  peer:
+    label: Maritime drone peers
+    weight: 2
+  attack:
+    label: Drone attacks on ships
+    weight: 3
+  contract:
+    label: Contracts and procurement
+    weight: 3
+  funding:
+    label: Funding rounds
+    weight: 2
+  customer:
+    label: Customer demand (shipowners, insurers, ports)
+    weight: 2
+
+# Companies to watch. "query" is what gets searched in Google News;
+# "aliases" are the names that must appear in a headline or summary
+# for an item to count as being about that company.
+competitors:
+  - name: D-Fend Solutions
+    category: competitor
+    query: '"D-Fend" drone'
+    aliases: ["D-Fend", "EnforceAir"]
+  - name: MARSS
+    category: competitor
+    query: '"MARSS" counter-drone OR NiDAR'
+    aliases: ["MARSS", "NiDAR"]
+  - name: Drone Defence
+    category: competitor
+    query: '"Drone Defence" counter-drone'
+    aliases: ["Drone Defence"]
+  - name: Sentrycs
+    category: competitor
+    query: '"Sentrycs"'
+    aliases: ["Sentrycs"]
+  - name: DroneShield
+    category: competitor
+    query: '"DroneShield"'
+    aliases: ["DroneShield"]
+  - name: Dedrone
+    category: competitor
+    query: '"Dedrone"'
+    aliases: ["Dedrone"]
+  - name: Robin Radar
+    category: competitor
+    query: '"Robin Radar"'
+    aliases: ["Robin Radar"]
+  - name: Seasats
+    category: peer
+    query: '"Seasats"'
+    aliases: ["Seasats"]
+  - name: Saronic
+    category: peer
+    query: '"Saronic" autonomous'
+    aliases: ["Saronic"]
+
+# Topic searches (Google News). Add or remove lines freely.
+topics:
+  attack:
+    - drone attack ship
+    - tanker drone strike
+    - Red Sea shipping drone attack
+    - Black Sea tanker drone attack
+  contract:
+    - maritime counter-drone contract
+    - counter-UAS contract navy
+    - port security drone detection contract
+  funding:
+    - counter-drone startup raises
+    - maritime autonomy startup funding
+    - defense drone startup seed round
+  customer:
+    - shipowners anti-drone defence
+    - marine insurers drone threat
+    - port authority drone detection
+
+# Words that raise an item's score when they appear (per category).
+keywords:
+  competitor: [counter-drone, counter-uas, c-uas, anti-drone, drone detection, contract, launch, partnership, acquires, raises]
+  peer: [uncrewed, unmanned, autonomous, usv, surface vessel, navy, contract, raises]
+  attack: [drone, uav, tanker, vessel, ship, cargo, crew, houthi, black sea, red sea, strike, attack]
+  contract: [contract, award, awarded, procurement, tender, order, navy, coast guard, port]
+  funding: [raises, raised, funding, seed, series a, series b, investment, round, valuation]
+  customer: [shipowner, shipowners, ship manager, insurer, insurance, p&i, war risk, port, terminal, operator]
+
+# Items containing any of these words are dropped.
+exclude: [mars rover, wedding drone, drone light show, toy drone, real estate photography]
+
+# Optional extra RSS feeds (any news site with an RSS feed).
+# Example:
+#   - url: https://example.com/feed
+#     category: attack
+feeds: []

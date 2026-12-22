@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FICTIONAL SAMPLE DATA for offline tests only. Not real news. -->
+<rss version="2.0">
+<channel>
+<title>Sample feed</title>
+<item>
+  <title>D-Fend unveils maritime counter-drone kit for commercial tankers - Example Defense Daily</title>
+  <link>https://example.com/dfend-maritime</link>
+  <pubDate>Mon, 21 Dec 2026 09:00:00 GMT</pubDate>
+  <description>The EnforceAir maritime version targets anti-drone protection for ships and crew.</description>
+  <source url="https://example.com">Example Defense Daily</source>
+</item>
+<item>
+  <title>D-Fend unveils maritime counter drone kit for commercial tankers - Example Wire</title>
+  <link>https://example.com/dfend-maritime-wire</link>
+  <pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>
+  <description>Same story from another outlet.</description>
+  <source url="https://example.com">Example Wire</source>
+</item>
+<item>
+  <title>Tanker hit by drone strike in Black Sea, crew unharmed - Example Maritime News</title>
+  <link>https://example.com/tanker-strike</link>
+  <pubDate>Sun, 20 Dec 2026 22:00:00 GMT</pubDate>
+  <description>A crude tanker was damaged by a UAV attack; the vessel continued to port.</description>
+  <source url="https://example.com">Example Maritime News</source>
+</item>
+<item>
+  <title>Navy awards counter-UAS contract for port protection - Example Gov Contracts</title>
+  <link>https://example.com/navy-cuas</link>
+  <pubDate>Mon, 21 Dec 2026 06:00:00 GMT</pubDate>
+  <description>The award covers drone detection at a naval port; procurement runs two years.</description>
+  <source url="https://example.com">Example Gov Contracts</source>
+</item>
+<item>
+  <title>Counter-drone startup raises $6M seed round - Example Venture Wire</title>
+  <link>https://example.com/seed-round</link>
+  <pubDate>Sat, 19 Dec 2026 15:00:00 GMT</pubDate>
+  <description>The funding round was led by a defense investment firm.</description>
+  <source url="https://example.com">Example Venture Wire</source>
+</item>
+<item>
+  <title>Seasats delivers autonomous surface vessels to Navy - Example Naval Review</title>
+  <link>https://example.com/seasats</link>
+  <pubDate>Mon, 21 Dec 2026 08:00:00 GMT</pubDate>
+  <description>The uncrewed USV contract expands production.</description>
+  <source url="https://example.com">Example Naval Review</source>
+</item>
+<item>
+  <title>Shipowners and war risk insurers weigh anti-drone defences - Example Shipping Weekly</title>
+  <link>https://example.com/insurers</link>
+  <pubDate>Mon, 21 Dec 2026 07:00:00 GMT</pubDate>
+  <description>P&amp;I clubs and insurance underwriters say drone attacks are changing premiums for vessel operators.</description>
+  <source url="https://example.com">Example Shipping Weekly</source>
+</item>
+<item>
+  <title>New Mars rover drone completes test flight - Example Space</title>
+  <link>https://example.com/mars</link>
+  <pubDate>Mon, 21 Dec 2026 05:00:00 GMT</pubDate>
+  <description>A drone attack on nothing; should be excluded.</description>
+  <source url="https://example.com">Example Space</source>
+</item>
+<item>
+  <title>Drone attack on cargo ship reported in Red Sea - Example Old News</title>
+  <link>https://example.com/old</link>
+  <pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
+  <description>Too old for the lookback window.</description>
+  <source url="https://example.com">Example Old News</source>
+</item>
+<item>
+  <title>City council approves annual parks budget - Example Local</title>
+  <link>https://example.com/parks</link>
+  <pubDate>Mon, 21 Dec 2026 04:00:00 GMT</pubDate>
+  <description>Nothing to do with drones or ships.</description>
+  <source url="https://example.com">Example Local</source>
+</item>
+</channel>
+</rss>
