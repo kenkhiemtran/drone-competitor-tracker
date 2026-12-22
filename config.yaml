@@ -52,6 +52,7 @@ competitors:
     category: competitor
     query: '"Drone Defence" counter-drone'
     aliases: ["Drone Defence"]
+    case_sensitive: true   # "drone defence" is also an ordinary phrase
   - name: Sentrycs
     category: competitor
     query: '"Sentrycs"'
@@ -95,6 +96,8 @@ topics:
   customer:
     - shipowners anti-drone defence
     - marine insurers drone threat
+    - war risk insurance drone shipping
+    - shipping companies counter-drone systems
     - port authority drone detection
 
 # Words that raise an item's score when they appear (per category).
@@ -106,8 +109,28 @@ keywords:
   funding: [raises, raised, funding, seed, series a, series b, investment, round, valuation]
   customer: [shipowner, shipowners, ship manager, insurer, insurance, p&i, war risk, port, terminal, operator]
 
+# Topic sections only keep an item if it contains at least one of these
+# words (company searches are not affected). Stops land attacks showing up
+# as ship attacks, or cyber-security funding showing up as drone funding.
+require_any:
+  attack: [ship, ships, tanker, tankers, vessel, vessels, cargo, seafarer, seafarers, sailor, sailors, crew, maritime, freighter]
+  contract: [drone, drones, uas, uav, counter-drone, counter-uas, c-uas, unmanned, uncrewed, maritime, port, vessel]
+  funding: [drone, drones, uas, uav, counter-drone, counter-uas, unmanned, uncrewed, maritime, autonomous vessel, usv]
+  customer: [ship, ships, shipping, vessel, tanker, port, shipowner, shipowners, insurer, insurers, maritime]
+
+# The ship-attack section is grouped by region. The first region whose
+# words appear in a headline wins; anything else goes under "Other areas".
+regions:
+  Black Sea: [black sea, romania, romanian, odesa, odessa, danube, ukraine, crimea]
+  Red Sea and Gulf of Aden: [red sea, houthi, aden, djibouti, yemen, bab el-mandeb, jeddah, jazan]
+  Iraq and Persian Gulf: [iraq, iraqi, basra, kuwait, persian gulf, hormuz, iran, gulf of oman]
+
 # Items containing any of these words are dropped.
 exclude: [mars rover, wedding drone, drone light show, toy drone, real estate photography]
+
+# Items from these publishers are dropped (stock-tip and spam sites).
+# Matched against the publisher name shown in the report.
+exclude_sources: [sharewise, ad hoc news, kalkine, tmgm, gadget.qoo10]
 
 # Optional extra RSS feeds (any news site with an RSS feed).
 # Example:

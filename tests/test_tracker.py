@@ -56,6 +56,33 @@ def test_dedupe_removes_near_identical_headlines():
     assert len(kept) == 1
 
 
+def test_same_event_from_many_outlets_is_merged():
+    from tracker.sources import Item
+    def mk(t):
+        return Item(t, "https://example.com", "Example", "", NOW, "attack", "q")
+    a = mk("21 Indian seafarers safe after Iraq drone attack, 19 after Red Sea tanker hit")
+    b = mk("40 Indian seafarers safe after drone strike near Iraq, attack in Red Sea")
+    c = mk("Tanker struck by drone near Odesa")
+    for x in (a, b, c):
+        x.score = 5
+    kept = dedupe([a, b, c], [], NOW)
+    assert len(kept) == 2 and max(i.outlets for i in kept) == 2
+
+
+def test_case_sensitive_company_name():
+    comps = CFG["competitors"]
+    assert detect_competitors("Drone Defence wins port deal", comps) == ["Drone Defence"]
+    assert detect_competitors("Colombia seeks drone defence help", comps) == []
+
+
+def test_attack_section_requires_a_ship():
+    from tracker.sources import Item
+    land = Item("Houthi drone attack hits gas plant", "https://example.com", "Ex", "", NOW, "attack", "q")
+    sea = Item("Drone attack hits tanker off Yemen", "https://example.com", "Ex", "", NOW, "attack", "q")
+    kept = process([land, sea], CFG, NOW)
+    assert [i.title for i in kept] == ["Drone attack hits tanker off Yemen"]
+
+
 def test_full_offline_run_writes_report_and_is_repeatable(tmp_path):
     args = ["--fixture", FIXTURE, "--now", NOW.isoformat(),
             "--data", str(tmp_path / "data"), "--docs", str(tmp_path / "docs")]

@@ -36,6 +36,7 @@ class Item:
     tags: list[str] = field(default_factory=list)
     competitors: list[str] = field(default_factory=list)
     score: float = 0.0
+    outlets: int = 1   # how many outlets carried this story
 
 
 def google_news_url(query: str, lookback_hours: int) -> str:

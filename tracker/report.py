@@ -20,10 +20,37 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;p
 
 def _row(it: Item) -> str:
     pills = "".join(f'<span class="pill comp">{escape(c)}</span>' for c in it.competitors)
+    if it.outlets > 1:
+        pills += f'<span class="pill">+{it.outlets - 1} more outlets</span>'
     date = it.published.strftime("%b %d") if it.published else ""
     return (f"<tr><td class='muted'>{date}</td><td><a href='{escape(it.link)}'>{escape(it.title)}</a>"
             f"<div class='muted'>{escape(it.source)} {pills}</div></td>"
             f"<td class='score'>{it.score:g}</td></tr>")
+
+
+def region_of(title: str, regions: dict[str, list[str]]) -> str:
+    low = title.lower()
+    for name, words in regions.items():
+        if any(w.lower() in low for w in words):
+            return name
+    return "Other areas"
+
+
+def _by_region(rows: list[Item], regions: dict[str, list[str]], per_region: int = 4) -> str:
+    groups: dict[str, list[Item]] = {}
+    for it in rows:
+        groups.setdefault(region_of(it.title, regions), []).append(it)
+    order = sorted(groups, key=lambda g: (g == "Other areas", -sum(i.outlets for i in groups[g])))
+    out = []
+    for g in order:
+        items = groups[g]
+        coverage = sum(i.outlets for i in items)
+        out.append(f"<h3 style='font-size:16px;margin:18px 0 4px'>{escape(g)} "
+                   f"<span class='muted'>· {len(items)} stories, {coverage} articles</span></h3>"
+                   "<table>" + "".join(_row(i) for i in items[:per_region]) + "</table>")
+        if len(items) > per_region:
+            out.append(f"<p class='muted'>+{len(items) - per_region} more in data/tracker.csv</p>")
+    return "".join(out)
 
 
 def render_daily(items: list[Item], cfg: dict, counts: dict[str, int], now: datetime,
@@ -42,10 +69,16 @@ def render_daily(items: list[Item], cfg: dict, counts: dict[str, int], now: date
     top_html = ("<table>" + "".join(_row(i) for i in top) + "</table>") if top else "<p class='muted'>No new items today.</p>"
 
     sections = []
+    regions = cfg.get("regions") or {}
     for c, v in cats.items():
-        rows = sorted(by_cat.get(c, []), key=lambda x: -x.score)[:limit]
-        body = ("<table><tr><th>Date</th><th>Headline</th><th>Score</th></tr>"
-                + "".join(_row(i) for i in rows) + "</table>") if rows else "<p class='muted'>Nothing new.</p>"
+        rows = sorted(by_cat.get(c, []), key=lambda x: -x.score)
+        if c == "attack" and regions and rows:
+            body = _by_region(rows, regions)
+        elif rows:
+            body = ("<table><tr><th>Date</th><th>Headline</th><th>Score</th></tr>"
+                    + "".join(_row(i) for i in rows[:limit]) + "</table>")
+        else:
+            body = "<p class='muted'>Nothing new.</p>"
         sections.append(f"<h2>{escape(v['label'])}</h2>{body}")
 
     trend = "".join(f"<tr><td>{escape(k)}</td><td>{n}</td></tr>" for k, n in counts.items()) \

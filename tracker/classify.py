@@ -27,10 +27,27 @@ def _contains(text: str, phrase: str) -> bool:
     return re.search(r"(?<![a-z0-9])" + re.escape(phrase.lower()) + r"(?![a-z0-9])", text) is not None
 
 
+def _contains_exact(text: str, phrase: str) -> bool:
+    return re.search(r"(?<![A-Za-z0-9])" + re.escape(phrase) + r"(?![A-Za-z0-9])", text) is not None
+
+
 def detect_competitors(text: str, competitors: list[dict]) -> list[str]:
+    """Names of watched companies mentioned in the text.
+
+    Companies whose name is also an ordinary phrase (e.g. "Drone Defence")
+    can set `case_sensitive: true` so only the capitalised name counts.
+    """
     low = text.lower()
-    return [c["name"] for c in competitors
-            if any(_contains(low, a) for a in c.get("aliases", [c["name"]]))]
+    found = []
+    for c in competitors:
+        aliases = c.get("aliases", [c["name"]])
+        if c.get("case_sensitive"):
+            hit = any(_contains_exact(text, a) for a in aliases)
+        else:
+            hit = any(_contains(low, a) for a in aliases)
+        if hit:
+            found.append(c["name"])
+    return found
 
 
 def keyword_hits(text: str, words: list[str]) -> int:
@@ -46,6 +63,8 @@ def process(items: list[Item], cfg: dict, now: datetime | None = None) -> list[I
     keywords = cfg.get("keywords", {})
     competitors = cfg.get("competitors", [])
     exclude = [w.lower() for w in cfg.get("exclude", [])]
+    exclude_sources = [s.lower() for s in cfg.get("exclude_sources", [])]
+    require_any = cfg.get("require_any", {})
     min_score = cfg.get("min_score", 3)
 
     kept: list[Item] = []
@@ -56,6 +75,12 @@ def process(items: list[Item], cfg: dict, now: datetime | None = None) -> list[I
         low = text.lower()
 
         if not it.title or any(w in low for w in exclude):
+            continue
+        if it.source and any(s in it.source.lower() for s in exclude_sources):
+            continue
+        # Topic sections can demand on-topic words (e.g. attacks must involve ships).
+        needed = require_any.get(it.category)
+        if needed and not it.competitor_hint and keyword_hits(text, needed) == 0:
             continue
         if it.published and it.published < cutoff:
             continue
