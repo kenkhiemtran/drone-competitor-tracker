@@ -12,6 +12,8 @@ searches public news (Google News RSS) and writes a ranked HTML report covering:
 | Funding rounds | Counter-drone and maritime autonomy fundraising |
 | Customer demand | Shipowners, war-risk insurers, P&I clubs and ports talking about drone threats |
 
+**Live report:** https://kenkhiemtran.github.io/drone-competitor-tracker/ (updates every morning)
+
 **No accounts, passwords or API keys are needed.** It runs for free on GitHub Actions.
 
 ## Read the reports
@@ -19,8 +21,8 @@ searches public news (Google News RSS) and writes a ranked HTML report covering:
 - **Latest report:** `docs/index.html` (open it from GitHub or download it).
 - **Every past day:** `docs/reports/YYYY-MM-DD.html`.
 - **Full history as a spreadsheet:** `data/tracker.csv` (opens in Excel or Google Sheets).
-- **Optional web page:** turn on GitHub Pages (Settings → Pages → "Deploy from a branch" →
-  `main` / `docs`). The report then has its own link anyone on the team can bookmark.
+- **Web page:** GitHub Pages is on (Settings → Pages → "Deploy from a branch" → `main` / `/docs`).
+  If the repo moves to a new owner, the link changes to `https://NEW-OWNER.github.io/drone-competitor-tracker/`.
   Pages is free for public repos; private repos need a paid GitHub plan.
 
 ## Change what it tracks
